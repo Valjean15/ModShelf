@@ -41,6 +41,8 @@
             <SolidColorBrush x:Key="ShelfWarnSoftBrush" Color="#FDF0E0" />
             <SolidColorBrush x:Key="ShelfGoodBrush" Color="#1D7A4E" />
             <SolidColorBrush x:Key="ShelfGoodSoftBrush" Color="#E4F4EC" />
+            <!-- Over the blurred copy a small picture sits on, so the picture stands out from it. -->
+            <SolidColorBrush x:Key="ShelfPictureDimBrush" Color="#1F000000" />
 
             <SolidColorBrush x:Key="ButtonBackground" Color="#F1F3F5" />
             <SolidColorBrush x:Key="ButtonBackgroundPointerOver" Color="#E7EAEE" />
@@ -117,6 +119,7 @@
             <SolidColorBrush x:Key="ShelfWarnSoftBrush" Color="#3A2A14" />
             <SolidColorBrush x:Key="ShelfGoodBrush" Color="#7CC9A2" />
             <SolidColorBrush x:Key="ShelfGoodSoftBrush" Color="#15301F" />
+            <SolidColorBrush x:Key="ShelfPictureDimBrush" Color="#47000000" />
 
             <SolidColorBrush x:Key="ButtonBackground" Color="#23272C" />
             <SolidColorBrush x:Key="ButtonBackgroundPointerOver" Color="#2B3036" />

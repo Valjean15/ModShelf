@@ -6,7 +6,8 @@
              x:Class="ModShelf.Desktop.Views.Pictures.ModCardPicture"
              x:DataType="vm:ModPictureViewModel">
 
-    <!-- A card's picture, sixteen by nine across its top; an adult mod's says so when it's blurred. -->
+    <!-- A card's picture, sixteen by nine across its top; a small one over a blurred copy of itself; an adult mod's says
+         so when it's blurred. -->
     <pictures:SixteenByNine>
         <Border Classes="picture">
             <Panel>
@@ -18,11 +19,7 @@
                       IsVisible="{Binding IsHidden}"
                       ToolTip.Tip="{x:Static res:Strings.PictureAdultHidden}"
                       AutomationProperties.Name="{x:Static res:Strings.PictureAdultHidden}" />
-                <pictures:ModImage File="{Binding File}"
-                                   IsBlurred="{Binding IsBlurred}"
-                                   DecodeWidth="640"
-                                   Stretch="UniformToFill"
-                                   RenderOptions.BitmapInterpolationMode="HighQuality" />
+                <pictures:ModPicture File="{Binding File}" IsBlurred="{Binding IsBlurred}" DecodeWidth="640" />
                 <Border Classes="onPicture" IsVisible="{Binding IsAdultBlurred}">
                     <TextBlock Text="{x:Static res:Strings.PictureAdultBlurred}" />
                 </Border>

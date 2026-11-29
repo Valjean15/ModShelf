@@ -19,11 +19,7 @@
                   IsVisible="{Binding IsHidden}"
                   ToolTip.Tip="{x:Static res:Strings.PictureAdultHidden}"
                   AutomationProperties.Name="{x:Static res:Strings.PictureAdultHidden}" />
-            <pictures:ModImage File="{Binding File}"
-                               IsBlurred="{Binding IsBlurred}"
-                               DecodeWidth="160"
-                               Stretch="UniformToFill"
-                               RenderOptions.BitmapInterpolationMode="HighQuality" />
+            <pictures:ModPicture File="{Binding File}" IsBlurred="{Binding IsBlurred}" DecodeWidth="160" />
         </Panel>
     </Border>
 </UserControl>

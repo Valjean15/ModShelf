@@ -56,11 +56,7 @@
                       IsVisible="{Binding Picture.IsHidden}"
                       ToolTip.Tip="{x:Static res:Strings.PictureAdultHidden}"
                       AutomationProperties.Name="{x:Static res:Strings.PictureAdultHidden}" />
-                <pictures:ModImage File="{Binding Picture.File}"
-                                   IsBlurred="{Binding Picture.IsBlurred}"
-                                   DecodeWidth="1280"
-                                   Stretch="UniformToFill"
-                                   RenderOptions.BitmapInterpolationMode="HighQuality" />
+                <pictures:ModPicture File="{Binding Picture.File}" IsBlurred="{Binding Picture.IsBlurred}" DecodeWidth="1280" />
                 <Border Classes="onPicture" IsVisible="{Binding Picture.IsAdultBlurred}">
                     <TextBlock Text="{x:Static res:Strings.PictureAdultBlurred}" />
                 </Border>
@@ -85,11 +81,7 @@
                           IsVisible="{Binding Picture.IsHidden}"
                           ToolTip.Tip="{x:Static res:Strings.PictureAdultHidden}"
                           AutomationProperties.Name="{x:Static res:Strings.PictureAdultHidden}" />
-                    <pictures:ModImage File="{Binding Picture.File}"
-                                       IsBlurred="{Binding Picture.IsBlurred}"
-                                       DecodeWidth="400"
-                                       Stretch="UniformToFill"
-                                       RenderOptions.BitmapInterpolationMode="HighQuality" />
+                    <pictures:ModPicture File="{Binding Picture.File}" IsBlurred="{Binding Picture.IsBlurred}" DecodeWidth="400" />
                 </Panel>
             </Border>
 

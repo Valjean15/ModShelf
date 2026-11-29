@@ -1,13 +1,14 @@
 using Avalonia;
 using Avalonia.Controls;
-using Avalonia.Media.Imaging;
+
+using ModShelf.Presentation.ViewModels.Pictures;
 
 namespace ModShelf.Desktop.Views.Pictures;
 
 /// <summary>
-/// A saved picture, read and decoded off the UI thread at the width it's shown at, and kept decoded for a while, so rows
-/// that scroll back show at once. A blurred one is decoded a few pixels wide, so it scales up soft and the picture itself
-/// is never drawn.
+/// A saved picture, read and decoded off the UI thread at the width it's shown at, never wider than it is, and kept
+/// decoded for a while, so rows that scroll back show at once. A blurred one is decoded a few pixels wide, so it scales
+/// up soft and the picture itself is never drawn. Its <see cref="NaturalSize"/> says how large the picture really is.
 /// </summary>
 internal sealed class ModImage : Image
 {
@@ -17,6 +18,9 @@ internal sealed class ModImage : Image
 
     public static readonly StyledProperty<bool> IsBlurredProperty = AvaloniaProperty.Register<ModImage, bool>(nameof(IsBlurred));
 
+    public static readonly DirectProperty<ModImage, PictureSize?> NaturalSizeProperty =
+        AvaloniaProperty.RegisterDirect<ModImage, PictureSize?>(nameof(NaturalSize), image => image.NaturalSize);
+
     /// <summary>
     /// How wide a blurred picture is decoded: few enough pixels that nothing in it can be made out.
     /// </summary>
@@ -25,6 +29,7 @@ internal sealed class ModImage : Image
     private static readonly DecodedPictures Decoded = new(capacity: 300);
 
     private int _loads;
+    private PictureSize? _naturalSize;
 
     static ModImage()
     {
@@ -58,6 +63,15 @@ internal sealed class ModImage : Image
     }
 
     /// <summary>
+    /// The picture's size in pixels, as its file says; null while none is shown, or when the file doesn't say.
+    /// </summary>
+    public PictureSize? NaturalSize
+    {
+        get => _naturalSize;
+        private set => SetAndRaise(NaturalSizeProperty, ref _naturalSize, value);
+    }
+
+    /// <summary>
     /// The last picture asked for, done once this is; it never throws.
     /// </summary>
     internal Task Loading { get; private set; } = Task.CompletedTask;
@@ -73,19 +87,19 @@ internal sealed class ModImage : Image
         string? file = File;
         if (file is null)
         {
-            Source = null;
+            Show(null);
             return;
         }
 
         (string, int) key = (file, IsBlurred ? BlurredWidth : Math.Max(1, DecodeWidth));
-        if (Decoded.TryGet(key, out Bitmap? kept))
+        if (Decoded.TryGet(key, out DecodedPicture? kept))
         {
-            Source = kept;
+            Show(kept);
             return;
         }
 
-        Source = null;
-        Bitmap? decoded = await Task.Run(() => DecodedPictures.Decode(key.Item1, key.Item2));
+        Show(null);
+        DecodedPicture? decoded = await Task.Run(() => DecodedPictures.Decode(key.Item1, key.Item2));
         if (decoded is not null)
         {
             Decoded.Add(key, decoded);
@@ -93,7 +107,13 @@ internal sealed class ModImage : Image
 
         if (load == _loads)
         {
-            Source = decoded;
+            Show(decoded);
         }
+    }
+
+    private void Show(DecodedPicture? picture)
+    {
+        Source = picture?.Bitmap;
+        NaturalSize = picture?.Natural;
     }
 }
