@@ -786,6 +786,14 @@
     <value>Go to Accounts</value>
     <comment>Shows the Accounts screen, to link an account.</comment>
   </data>
+  <data name="Back" xml:space="preserve">
+    <value>Back</value>
+    <comment>Screen readers' name for the arrow before a breadcrumb, which goes back one step.</comment>
+  </data>
+  <data name="BackShortcutHint" xml:space="preserve">
+    <value>Back (Alt+Left, or the mouse's back button)</value>
+    <comment>Tooltip of a back button or arrow, naming its shortcuts.</comment>
+  </data>
   <data name="BrowseBack" xml:space="preserve">
     <value>Back to the list</value>
     <comment>Closes the mod, back to the search's results or the tracked mods.</comment>

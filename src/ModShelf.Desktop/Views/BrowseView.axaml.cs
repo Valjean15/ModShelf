@@ -1,5 +1,8 @@
 using Avalonia.Controls;
+using Avalonia.Input;
 using Avalonia.Threading;
+
+using ModShelf.Presentation.ViewModels.Browse;
 
 namespace ModShelf.Desktop.Views;
 
@@ -15,6 +18,18 @@ public sealed partial class BrowseView : UserControl
             if (change.Property == IsVisibleProperty && change.NewValue is true)
             {
                 Dispatcher.UIThread.Post(() => FirstFilter.Focus());
+            }
+        };
+
+        // The mouse's back button goes back from an open mod, as Alt+Left does.
+        PointerPressed += (_, pressed) =>
+        {
+            if (pressed.GetCurrentPoint(this).Properties.PointerUpdateKind == PointerUpdateKind.XButton1Pressed
+                && DataContext is BrowseViewModel { BackCommand: { } back }
+                && back.CanExecute(null))
+            {
+                back.Execute(null);
+                pressed.Handled = true;
             }
         };
     }

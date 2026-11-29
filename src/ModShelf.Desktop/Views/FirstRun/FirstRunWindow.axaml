@@ -27,7 +27,12 @@
         <DockPanel DockPanel.Dock="Bottom" Margin="0,16,0,0">
             <Button DockPanel.Dock="Left" Classes="quiet" Content="{x:Static res:Strings.FirstRunSkip}" Command="{Binding SkipCommand}" />
             <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Right">
-                <Button Content="{x:Static res:Strings.FirstRunBack}" Command="{Binding BackCommand}" />
+                <Button Command="{Binding BackCommand}" AutomationProperties.Name="{x:Static res:Strings.FirstRunBack}">
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <PathIcon Width="14" Height="14" Data="{StaticResource ArrowBackIcon}" />
+                        <TextBlock VerticalAlignment="Center" Text="{x:Static res:Strings.FirstRunBack}" />
+                    </StackPanel>
+                </Button>
                 <Button Classes="accent"
                         IsDefault="True"
                         Content="{x:Static res:Strings.FirstRunNext}"

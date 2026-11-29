@@ -35,6 +35,11 @@
         </Style>
     </UserControl.Styles>
 
+    <!-- Back from an open mod to where it was opened from; the mouse's back button does it too (code-behind). -->
+    <UserControl.KeyBindings>
+        <KeyBinding Gesture="Alt+Left" Command="{Binding BackCommand}" />
+    </UserControl.KeyBindings>
+
     <Panel Container.Name="LibraryScreen" Container.Sizing="Width">
         <!-- The games: tiles or rows, each opening on its mods. -->
         <DockPanel>
@@ -712,9 +717,15 @@
             </Panel>
         </DockPanel>
 
-        <!-- The mod opened, in place of its game's mods: the way back, then its page. -->
+        <!-- The mod opened, in place of its game's mods: the way back, an arrow one step back first, then its page. -->
         <DockPanel IsVisible="{Binding IsModOpen}">
             <WrapPanel DockPanel.Dock="Top" Margin="0,0,0,16" ItemSpacing="4" LineSpacing="4">
+                <Button Classes="crumb"
+                        Command="{Binding BackCommand}"
+                        ToolTip.Tip="{x:Static res:Strings.BackShortcutHint}"
+                        AutomationProperties.Name="{x:Static res:Strings.Back}">
+                    <PathIcon Width="16" Height="16" Data="{StaticResource ArrowBackIcon}" />
+                </Button>
                 <Button Classes="crumb" Content="{Binding Title}" Command="{Binding ShowGamesCommand}" />
                 <TextBlock Classes="note" VerticalAlignment="Center" Text="›" />
                 <Button Classes="crumb" Content="{Binding BackText}" Command="{Binding BackCommand}" />
