@@ -48,8 +48,8 @@
     </UserControl.Styles>
 
     <StackPanel Container.Name="ModPage" Container.Sizing="Width" Spacing="20">
-        <!-- Its name, what's known of it, and what can be done with it, with its square picture beside them; an adult mod's
-             says so on it when it's blurred, as cards do. -->
+        <!-- Its name, what's known of it, and what can be done with it, with its square picture beside them; as cards, an
+             adult mod's says so on it when it's blurred. -->
         <Grid ColumnDefinitions="Auto,*">
             <Border Name="Picture"
                     Classes="picture"

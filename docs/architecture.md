@@ -280,7 +280,8 @@ GameBanana).
 - **Big libraries stay quick:** list rows are virtualized, and cards are grouped in rows (`CardRows`) built only as
   they scroll into view. Lists that sit inside a scrolling page, such as Settings › Games' hundreds of games, scroll
   on their own so they can be virtualized too, and read a game's cover once its row shows. Pictures and mods' details are cached (`pictures` folder, 512 MB by default, least recently
-  shown first) so screens fill at once and offline.
+  shown first) so screens fill at once and offline. A picture is never decoded wider than it is, and one too small for
+  its place shows at about its size over a blurred copy of itself (ADR 0108).
 - **One app per library:** a second start brings the running window forward through a named pipe, and hands it any
   `nxm://` link. Closing can keep the app in the tray. A first-run setup covers the library folder, an account and
   `nxm://` links.
