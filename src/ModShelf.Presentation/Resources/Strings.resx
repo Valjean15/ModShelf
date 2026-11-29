@@ -358,6 +358,14 @@
     <value>about {0} h left</value>
     <comment>Time left of a download, in hours, such as 2 or 1.5.</comment>
   </data>
+  <data name="JobCompletedSign" xml:space="preserve">
+    <value>Downloaded</value>
+    <comment>Screen readers' name for the tick before a finished download's status.</comment>
+  </data>
+  <data name="JobFailedSign" xml:space="preserve">
+    <value>Failed</value>
+    <comment>Screen readers' name for the warning sign before a failed download's status.</comment>
+  </data>
   <data name="JobPause" xml:space="preserve">
     <value>Pause</value>
     <comment>Button on a download.</comment>

@@ -134,6 +134,12 @@ public sealed partial class DownloadJobViewModel : ObservableObject
     public partial bool IsFailed { get; private set; }
 
     /// <summary>
+    /// Whether the file is downloaded and checked, which the row shows in green with a tick; not for one cancelled.
+    /// </summary>
+    [ObservableProperty]
+    public partial bool IsCompleted { get; private set; }
+
+    /// <summary>
     /// Whether the download is done or cancelled, so it can be cleared from the list.
     /// </summary>
     [ObservableProperty]
@@ -228,6 +234,7 @@ public sealed partial class DownloadJobViewModel : ObservableObject
         Status = status;
         StatusText = Describe(job);
         IsFailed = status == DownloadJobStatus.Failed;
+        IsCompleted = status == DownloadJobStatus.Completed;
         IsFinished = status is DownloadJobStatus.Completed or DownloadJobStatus.Cancelled;
         IsAwaitingHandoff = status == DownloadJobStatus.AwaitingHandoff;
         CanPause = status is DownloadJobStatus.Queued or DownloadJobStatus.Resolving or DownloadJobStatus.AwaitingHandoff or DownloadJobStatus.Downloading;

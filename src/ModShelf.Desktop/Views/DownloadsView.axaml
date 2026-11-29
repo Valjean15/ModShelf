@@ -129,14 +129,30 @@
                                     <ProgressBar Grid.Row="2"
                                                  Grid.ColumnSpan="2"
                                                  Margin="0,4"
+                                                 Classes.done="{Binding IsCompleted}"
+                                                 Classes.failed="{Binding IsFailed}"
                                                  Maximum="100"
                                                  Value="{Binding Progress}"
                                                  IsIndeterminate="{Binding IsProgressIndeterminate}" />
                                     <Grid Grid.Row="3" Grid.ColumnSpan="2" ColumnDefinitions="*,Auto,Auto" ColumnSpacing="16">
-                                        <TextBlock Classes="note"
-                                                   Classes.problem="{Binding IsFailed}"
-                                                   TextWrapping="Wrap"
-                                                   Text="{Binding StatusText}" />
+                                        <!-- Its status, after a tick once it's done or a warning once it failed. -->
+                                        <DockPanel>
+                                            <Path DockPanel.Dock="Left"
+                                                  Classes="jobSign done"
+                                                  Data="{StaticResource CheckGlyph}"
+                                                  IsVisible="{Binding IsCompleted}"
+                                                  AutomationProperties.Name="{x:Static res:Strings.JobCompletedSign}" />
+                                            <Path DockPanel.Dock="Left"
+                                                  Classes="jobSign failed"
+                                                  Data="{StaticResource AlertGlyph}"
+                                                  IsVisible="{Binding IsFailed}"
+                                                  AutomationProperties.Name="{x:Static res:Strings.JobFailedSign}" />
+                                            <TextBlock Classes="note"
+                                                       Classes.problem="{Binding IsFailed}"
+                                                       Classes.done="{Binding IsCompleted}"
+                                                       TextWrapping="Wrap"
+                                                       Text="{Binding StatusText}" />
+                                        </DockPanel>
                                         <TextBlock Grid.Column="1" Classes="note" Text="{Binding SizeText}" />
                                         <TextBlock Grid.Column="2" Classes="note" Text="{Binding SpeedText}" />
                                     </Grid>

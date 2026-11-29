@@ -41,6 +41,41 @@
         <Setter Property="Foreground" Value="{DynamicResource ShelfWarnBrush}" />
     </Style>
 
+    <!-- Text that says something is done, such as a download finished: after note, as problem is. -->
+    <Style Selector=":is(TextBlock).done">
+        <Setter Property="Foreground" Value="{DynamicResource ShelfGoodBrush}" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+    </Style>
+
+    <!-- A download's bar once it's done, and once it failed; its status says so too, so colour isn't all that does. -->
+    <Style Selector="ProgressBar.done">
+        <Setter Property="Foreground" Value="{DynamicResource ShelfGoodBrush}" />
+    </Style>
+
+    <Style Selector="ProgressBar.failed">
+        <Setter Property="Foreground" Value="{DynamicResource ShelfWarnBrush}" />
+    </Style>
+
+    <!-- The sign before a download's status: a tick once it's done, a warning once it failed. -->
+    <Style Selector="Path.jobSign">
+        <Setter Property="Width" Value="14" />
+        <Setter Property="Height" Value="14" />
+        <Setter Property="Margin" Value="0,0,6,0" />
+        <Setter Property="VerticalAlignment" Value="Top" />
+        <Setter Property="StrokeThickness" Value="2.2" />
+        <Setter Property="StrokeJoin" Value="Round" />
+        <Setter Property="StrokeLineCap" Value="Round" />
+        <Setter Property="Stretch" Value="Uniform" />
+    </Style>
+
+    <Style Selector="Path.jobSign.done">
+        <Setter Property="Stroke" Value="{DynamicResource ShelfGoodBrush}" />
+    </Style>
+
+    <Style Selector="Path.jobSign.failed">
+        <Setter Property="Stroke" Value="{DynamicResource ShelfWarnBrush}" />
+    </Style>
+
     <!-- What a command said, such as what became of a link: shown only while there's something to say. -->
     <Style Selector="TextBlock.message">
         <Setter Property="TextWrapping" Value="Wrap" />

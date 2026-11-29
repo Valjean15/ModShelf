@@ -89,6 +89,34 @@ public sealed class DownloadJobViewModelTests : IDisposable
     }
 
     [Theory]
+    [InlineData(DownloadJobStatus.Queued, false, false)]
+    [InlineData(DownloadJobStatus.Downloading, false, false)]
+    [InlineData(DownloadJobStatus.Verifying, false, false)]
+    [InlineData(DownloadJobStatus.Completed, true, false)]
+    [InlineData(DownloadJobStatus.Failed, false, true)]
+    [InlineData(DownloadJobStatus.Cancelled, false, false)]
+    public async Task SaysWhetherTheDownloadIsDoneOrFailed(DownloadJobStatus status, bool completed, bool failed)
+    {
+        DownloadJobViewModel row = await ShowAsync(TestData.Job(status: status));
+
+        Assert.Equal((completed, failed), (row.IsCompleted, row.IsFailed));
+    }
+
+    [Fact]
+    public async Task TurnsCompletedWhenTheDownloadFinishes()
+    {
+        DownloadJobSnapshot job = TestData.Job(status: DownloadJobStatus.Downloading);
+        DownloadJobViewModel row = await ShowAsync(job);
+        List<string?> changed = [];
+        row.PropertyChanged += (_, args) => changed.Add(args.PropertyName);
+
+        row.Show(job with { Status = DownloadJobStatus.Completed });
+
+        Assert.True(row.IsCompleted);
+        Assert.Contains(nameof(DownloadJobViewModel.IsCompleted), changed);
+    }
+
+    [Theory]
     [InlineData(DownloadJobStatus.Queued, true, false, false, true)]
     [InlineData(DownloadJobStatus.Resolving, true, false, false, true)]
     [InlineData(DownloadJobStatus.AwaitingHandoff, true, false, false, true)]
