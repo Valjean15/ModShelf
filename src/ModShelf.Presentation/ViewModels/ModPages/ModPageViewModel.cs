@@ -153,7 +153,7 @@ public sealed partial class ModPageViewModel : ObservableObject
     public ModRef Mod { get; }
 
     /// <summary>
-    /// The screen's previews: none shows no picture, thumbnails a small one beside the name, cards a large one above.
+    /// The screen's previews: none shows no picture, thumbnails a small square one beside the name, cards a larger one.
     /// </summary>
     public PreviewsViewModel Previews { get; }
 

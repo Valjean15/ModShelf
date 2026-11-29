@@ -9,22 +9,31 @@
 
     <!--
       Wide, the files on the left and the changelog, requirements and details beside them; narrow, all in one column,
-      with a smaller thumbnail. Their places and sizes are set here rather than on them, so the narrow page's can replace
-      them.
+      with a smaller picture. Their places and sizes are set here rather than on them, so the narrow page's can replace
+      them. The picture is square, larger as cards than as thumbnails: sites' pictures are often small, or not wide,
+      which a banner across the page stretched and cropped.
     -->
     <UserControl.Styles>
         <Style Selector="StackPanel#Aside">
             <Setter Property="Grid.Column" Value="1" />
         </Style>
-        <Style Selector="Border#Thumbnail">
-            <Setter Property="Width" Value="192" />
-            <Setter Property="Height" Value="108" />
+        <Style Selector="Border#Picture">
+            <Setter Property="Width" Value="144" />
+            <Setter Property="Height" Value="144" />
+        </Style>
+        <Style Selector="Border#Picture.large">
+            <Setter Property="Width" Value="240" />
+            <Setter Property="Height" Value="240" />
         </Style>
         <ContainerQuery Name="ModPage" Query="max-width:860">
-            <Style Selector="Border#Thumbnail">
-                <Setter Property="Width" Value="128" />
-                <Setter Property="Height" Value="72" />
+            <Style Selector="Border#Picture">
+                <Setter Property="Width" Value="96" />
+                <Setter Property="Height" Value="96" />
                 <Setter Property="Margin" Value="0,0,16,0" />
+            </Style>
+            <Style Selector="Border#Picture.large">
+                <Setter Property="Width" Value="160" />
+                <Setter Property="Height" Value="160" />
             </Style>
             <Style Selector="StackPanel#Main">
                 <Setter Property="Grid.ColumnSpan" Value="2" />
@@ -39,49 +48,40 @@
     </UserControl.Styles>
 
     <StackPanel Container.Name="ModPage" Container.Sizing="Width" Spacing="20">
-        <!-- As a card: its picture across the page. -->
-        <Border Classes="picture" Height="280" CornerRadius="12">
-            <Border.IsVisible>
-                <MultiBinding Converter="{x:Static BoolConverters.And}">
-                    <Binding Path="Previews.IsCards" />
-                    <Binding Path="Picture.IsShown" />
-                </MultiBinding>
-            </Border.IsVisible>
-            <Panel>
-                <Path Classes="glyph" Width="48" Height="48" Data="{StaticResource PictureGlyph}" IsVisible="{Binding Picture.ShowsPlaceholder}" />
-                <Path Classes="glyph"
-                      Width="48"
-                      Height="48"
-                      Data="{StaticResource EyeOffGlyph}"
-                      IsVisible="{Binding Picture.IsHidden}"
-                      ToolTip.Tip="{x:Static res:Strings.PictureAdultHidden}"
-                      AutomationProperties.Name="{x:Static res:Strings.PictureAdultHidden}" />
-                <pictures:ModPicture File="{Binding Picture.File}" IsBlurred="{Binding Picture.IsBlurred}" DecodeWidth="1280" />
-                <Border Classes="onPicture" IsVisible="{Binding Picture.IsAdultBlurred}">
-                    <TextBlock Text="{x:Static res:Strings.PictureAdultBlurred}" />
-                </Border>
-            </Panel>
-        </Border>
-
-        <!-- Its name, what's known of it, and what can be done with it; as thumbnails, its picture beside them. -->
+        <!-- Its name, what's known of it, and what can be done with it, with its square picture beside them; an adult mod's
+             says so on it when it's blurred, as cards do. -->
         <Grid ColumnDefinitions="Auto,*">
-            <Border Name="Thumbnail" Classes="picture" Margin="0,0,20,0" VerticalAlignment="Top" CornerRadius="10">
+            <Border Name="Picture"
+                    Classes="picture"
+                    Classes.large="{Binding Previews.IsCards}"
+                    Margin="0,0,20,0"
+                    VerticalAlignment="Top"
+                    CornerRadius="12">
                 <Border.IsVisible>
                     <MultiBinding Converter="{x:Static BoolConverters.And}">
-                        <Binding Path="Previews.IsThumbnails" />
+                        <Binding Path="Previews.ShowsPictures" />
                         <Binding Path="Picture.IsShown" />
                     </MultiBinding>
                 </Border.IsVisible>
                 <Panel>
-                    <Path Classes="glyph" Width="30" Height="30" Data="{StaticResource PictureGlyph}" IsVisible="{Binding Picture.ShowsPlaceholder}" />
+                    <Path Classes="glyph" Width="36" Height="36" Data="{StaticResource PictureGlyph}" IsVisible="{Binding Picture.ShowsPlaceholder}" />
                     <Path Classes="glyph"
-                          Width="30"
-                          Height="30"
+                          Width="36"
+                          Height="36"
                           Data="{StaticResource EyeOffGlyph}"
                           IsVisible="{Binding Picture.IsHidden}"
                           ToolTip.Tip="{x:Static res:Strings.PictureAdultHidden}"
                           AutomationProperties.Name="{x:Static res:Strings.PictureAdultHidden}" />
-                    <pictures:ModPicture File="{Binding Picture.File}" IsBlurred="{Binding Picture.IsBlurred}" DecodeWidth="400" />
+                    <pictures:ModPicture File="{Binding Picture.File}" IsBlurred="{Binding Picture.IsBlurred}" DecodeWidth="480" />
+                    <Border Classes="onPicture">
+                        <Border.IsVisible>
+                            <MultiBinding Converter="{x:Static BoolConverters.And}">
+                                <Binding Path="Picture.IsAdultBlurred" />
+                                <Binding Path="Previews.IsCards" />
+                            </MultiBinding>
+                        </Border.IsVisible>
+                        <TextBlock Text="{x:Static res:Strings.PictureAdultBlurred}" />
+                    </Border>
                 </Panel>
             </Border>
 
