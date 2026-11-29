@@ -4,6 +4,7 @@ using ModShelf.Application.Settings;
 using ModShelf.Domain.Mods;
 using ModShelf.Presentation.Tests.Fakes;
 using ModShelf.Presentation.ViewModels.Browse;
+using ModShelf.Presentation.ViewModels.ModPages;
 using ModShelf.Sources.Abstractions.Catalog;
 
 namespace ModShelf.Presentation.Tests.ViewModels.Browse;
@@ -79,6 +80,50 @@ public sealed class BrowsePreviewsTests : IDisposable
         Assert.Equal([$"game {BrowseHarness.Skyrim.Game}"], _harness.Pictures.Settings.Changes);
         Assert.Equal(PreviewLevel.Thumbnails, _harness.Pictures.Settings.Stored.GameFor(BrowseHarness.Skyrim.Game).Previews);
         Assert.Equal(PreviewLevel.Cards, _harness.Pictures.Pictures.LevelOf(PreviewScreen.Browse));
+    }
+
+    [Fact]
+    public async Task SwitchingTheViewWhilePicturesAreReadStillShowsThem()
+    {
+        _harness.Pictures.Settings.Stored = new AppSettings
+        {
+            Previews = ImmutableDictionary<PreviewScreen, PreviewLevel>.Empty.Add(PreviewScreen.Browse, PreviewLevel.Off),
+        };
+        await SearchAsync();
+        _harness.Pictures.Cache.Held = new TaskCompletionSource();
+
+        Screen.Previews.IsThumbnails = true;
+        Screen.Previews.IsCards = true;
+        Screen.Previews.IsThumbnails = true;
+        _harness.UiThread.RunPending();
+        _harness.Pictures.Cache.Held.SetResult();
+
+        Assert.True(SpinWait.SpinUntil(() => Screen.Results.All(row => row.Picture.File is not null), TimeSpan.FromSeconds(10)));
+        Assert.Equal([ScriptedPictureCache.FileOf(Thumbnail), ScriptedPictureCache.FileOf(Blurred)], Screen.Results.Select(row => row.Picture.File));
+    }
+
+    [Fact]
+    public async Task TheOpenModsPictureFollowsTheViewSwitch()
+    {
+        _harness.Pictures.Settings.Stored = new AppSettings
+        {
+            Previews = ImmutableDictionary<PreviewScreen, PreviewLevel>.Empty.Add(PreviewScreen.Browse, PreviewLevel.Off),
+        };
+        await SearchAsync();
+        ModRef three = new(BrowseHarness.Skyrim.Game, "3");
+        ModInfo mod = new(three, "Mod 3", pageUrl: new Uri("https://www.nexusmods.com/skyrimspecialedition/mods/3"), thumbnailUrl: Thumbnail);
+        ModPageViewModel page = await _harness.OpenAsync(BrowseHarness.Page(mod));
+        (bool, string?) off = (page.Picture.IsShown, page.Picture.File);
+
+        Screen.Previews.IsCards = true;
+        await page.Picture.Showing.WaitAsync(TimeSpan.FromSeconds(10), TestContext.Current.CancellationToken);
+        string? cards = page.Picture.File;
+        Screen.Previews.IsOff = true;
+
+        Assert.Equal((false, (string?)null), off);
+        Assert.Equal(ScriptedPictureCache.FileOf(Thumbnail), cards);
+        Assert.False(page.Picture.IsShown);
+        Assert.Null(page.Picture.File);
     }
 
     private async Task SearchAsync()

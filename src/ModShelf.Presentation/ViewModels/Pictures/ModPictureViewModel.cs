@@ -97,12 +97,12 @@ public sealed partial class ModPictureViewModel : ObservableObject
             return;
         }
 
-        Task showingSaved = saved is null ? Task.CompletedTask : ShowAsync(saved, asked, cancellationToken);
+        Task showingSaved = saved is null ? Task.CompletedTask : ShowChoiceAsync(saved, cancellationToken);
         ModInfo? details = await _pictures.Details.GetAsync(mod, cancellationToken);
         await showingSaved;
         if (asked == _asked && details is not null && details != saved)
         {
-            await ShowAsync(details, asked, cancellationToken);
+            await ShowChoiceAsync(details, cancellationToken);
         }
     }
 
@@ -113,14 +113,17 @@ public sealed partial class ModPictureViewModel : ObservableObject
     {
         ArgumentNullException.ThrowIfNull(details);
 
-        return ShowAsync(details, ++_asked, cancellationToken);
+        _asked++;
+        return ShowChoiceAsync(details, cancellationToken);
     }
 
     /// <summary>
-    /// Shows the picture of the details shown last again, such as after adult pictures changed from blurred to shown.
+    /// Shows the picture of the details shown last again, such as after adult pictures changed from blurred to shown, or
+    /// the screen's previews changed. It doesn't replace what's being asked for: a picture still being read, or newer
+    /// details still being asked for, show once they're there.
     /// </summary>
     internal Task RefreshAsync(CancellationToken cancellationToken)
-        => _details is null ? Task.CompletedTask : ShowAsync(_details, ++_asked, cancellationToken);
+        => _details is null ? Task.CompletedTask : ShowChoiceAsync(_details, cancellationToken);
 
     /// <summary>
     /// Shows nothing, and forgets a picture still being read.
@@ -153,7 +156,10 @@ public sealed partial class ModPictureViewModel : ObservableObject
         }
     }
 
-    private async Task ShowAsync(ModInfo details, int asked, CancellationToken cancellationToken)
+    /// <summary>
+    /// Shows the picture the details name, as adult mods' pictures look now; a picture already shown isn't read again.
+    /// </summary>
+    private async Task ShowChoiceAsync(ModInfo details, CancellationToken cancellationToken)
     {
         _details = details;
         IsShown = true;
@@ -173,8 +179,11 @@ public sealed partial class ModPictureViewModel : ObservableObject
             return;
         }
 
-        string? file = await _pictures.Cache.GetAsync(choice.Address, cancellationToken);
-        if (asked == _asked)
+        // The address, not the ask, says whether the picture is still wanted: a refresh that finds the same address
+        // leaves this read to show it, and one hidden or replaced meanwhile has another address, or none.
+        Uri address = choice.Address;
+        string? file = await _pictures.Cache.GetAsync(address, cancellationToken);
+        if (address == _address)
         {
             File = file;
         }

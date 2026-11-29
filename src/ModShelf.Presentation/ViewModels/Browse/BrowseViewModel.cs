@@ -537,8 +537,8 @@ public sealed partial class BrowseViewModel : ScreenViewModel
     private void GoToAccounts() => _navigation.NavigateTo(Screen.Accounts);
 
     /// <summary>
-    /// Shows each mod's picture while the screen shows pictures, as adult mods' pictures should look now; hides them
-    /// otherwise. A picture already shown isn't read again.
+    /// Shows each mod's picture, and the open mod page's, while the screen shows pictures, as adult mods' pictures should
+    /// look now; hides them otherwise. A picture already shown isn't read again.
     /// </summary>
     private void ShowPictures()
     {
@@ -560,6 +560,7 @@ public sealed partial class BrowseViewModel : ScreenViewModel
         }
 
         _picturesShown = shown;
+        Mod?.ShowPicture();
     }
 
     /// <summary>

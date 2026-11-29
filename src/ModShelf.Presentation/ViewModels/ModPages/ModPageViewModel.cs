@@ -39,6 +39,7 @@ public sealed partial class ModPageViewModel : ObservableObject
 
     private readonly ModPageServices _services;
     private readonly ModInfo _info;
+    private readonly CancellationToken _stopping;
     private readonly List<(ModFileCategory Category, ModFileSectionViewModel Section)> _sections = [];
     private readonly List<ModFileViewModel> _files = [];
     private readonly ModFileRef? _linkedFile;
@@ -73,10 +74,8 @@ public sealed partial class ModPageViewModel : ObservableObject
         _library = library;
         Previews = previews;
         Picture = new ModPictureViewModel(services.Pictures);
-        if (previews.ShowsPictures)
-        {
-            Picture.Show(page.Mod, stopping);
-        }
+        _stopping = stopping;
+        ShowPicture();
 
         Mod = page.Mod.Mod;
         Name = page.Mod.Name;
@@ -481,6 +480,26 @@ public sealed partial class ModPageViewModel : ObservableObject
     /// Shows what the library has now of the mod, and of the mods it needs. Runs on the UI thread.
     /// </summary>
     internal void ShowLibrary() => ShowLibrary(_library(Mod));
+
+    /// <summary>
+    /// Shows the mod's picture while the screen shows pictures, as adult mods' pictures should look now; hides it
+    /// otherwise. The screen calls it again when its previews change, such as from Browse's view switch.
+    /// </summary>
+    internal void ShowPicture()
+    {
+        if (!Previews.ShowsPictures)
+        {
+            Picture.Hide();
+        }
+        else if (Picture.IsShown)
+        {
+            Picture.Refresh(_stopping);
+        }
+        else
+        {
+            Picture.Show(_info, _stopping);
+        }
+    }
 
     /// <summary>
     /// Shows whether the account endorsed the mod, reading its site's endorsements the first time any mod of the site

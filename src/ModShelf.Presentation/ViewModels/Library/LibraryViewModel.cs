@@ -1130,11 +1130,12 @@ public sealed partial class LibraryViewModel : ScreenViewModel
     };
 
     /// <summary>
-    /// Shows the games' covers and the open game's mods' pictures while the screen shows pictures, as adult mods'
-    /// pictures should look now; hides every picture otherwise. A picture already shown isn't read again.
+    /// Shows the games' covers, the open game's mods' pictures and the open mod page's while the screen shows pictures, as
+    /// adult mods' pictures should look now; hides every picture otherwise. A picture already shown isn't read again.
     /// </summary>
     private void ShowPictures()
     {
+        Mod?.ShowPicture();
         foreach (LibraryGameViewModel game in _games.Values)
         {
             if (Previews.ShowsPictures)

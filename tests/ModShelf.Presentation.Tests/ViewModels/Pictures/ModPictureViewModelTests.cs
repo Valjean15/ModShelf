@@ -125,6 +125,36 @@ public sealed class ModPictureViewModelTests
     }
 
     [Fact]
+    public async Task RefreshingWhileAPictureIsReadStillShowsIt()
+    {
+        _pictures.Cache.Held = new TaskCompletionSource();
+        Task showing = _picture.ShowAsync(Details(Old), Cancellation);
+
+        await _picture.RefreshAsync(Cancellation);
+        _pictures.Cache.Held.SetResult();
+        await showing;
+
+        Assert.Equal(ScriptedPictureCache.FileOf(Old), _picture.File);
+        Assert.Equal([Old], _pictures.Cache.Asked);
+    }
+
+    [Fact]
+    public async Task RefreshingWhileTheSiteIsAskedStillShowsItsNewerPicture()
+    {
+        _pictures.Details.Saved[SkyUi] = Details(Old);
+        _pictures.Details.Site[SkyUi] = Details(New);
+        _pictures.Details.SiteHeld = new TaskCompletionSource();
+
+        Task showing = _picture.ShowAsync(SkyUi, Cancellation);
+        Assert.True(SpinWait.SpinUntil(() => _picture.File is not null, TimeSpan.FromSeconds(10)));
+        await _picture.RefreshAsync(Cancellation);
+        _pictures.Details.SiteHeld.SetResult();
+        await showing;
+
+        Assert.Equal(ScriptedPictureCache.FileOf(New), _picture.File);
+    }
+
+    [Fact]
     public async Task HidingForgetsAPictureStillBeingRead()
     {
         _pictures.Cache.Held = new TaskCompletionSource();
